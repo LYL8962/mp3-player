@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self'; media-src 'file:'; img-src 'self' data:;" />
+  <title>MP3 Player</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <section>
+      <h2>Folders</h2>
+      <ul id="folder-list"></ul>
+      <div class="row">
+        <button id="btn-add-folder">Add folder…</button>
+        <button id="btn-rescan" title="Rescan active folder">Rescan</button>
+      </div>
+    </section>
+    <section>
+      <h2>Threshold <span id="threshold-value">75%</span></h2>
+      <input type="range" id="threshold" min="0" max="100" step="1" value="75" />
+      <p class="hint">A played track only re-enters the pool after this % of the playlist has been played.</p>
+      <p class="hint" id="pool-info"></p>
+    </section>
+    <section>
+      <h2>Playback</h2>
+      <label class="row checkbox">
+        <input type="checkbox" id="autoplay" checked />
+        Auto-play next when a track ends
+      </label>
+      <p class="hint">Shortcuts: Space play/pause · →/N next · ←/P prev · F fullscreen<br />
+        Media keys (global): ⏮ prev · ⏭ next · ⏯ play/pause<br />
+        Player volume: slider below · Alt+⏭ up · Alt+⏮ down<br />
+        System volume keys / speaker icon also work</p>
+    </section>
+  </aside>
+
+  <main id="player-area">
+    <audio id="audio"></audio>
+    <div id="song-list-panel">
+      <h2 id="song-list-title">Songs</h2>
+      <ul id="song-list"></ul>
+    </div>
+    <div id="now-playing">
+      <div id="track-name">No track selected</div>
+      <div id="seekbar-row">
+        <span id="time-current">0:00</span>
+        <div id="progress-track" title="Click or drag to seek">
+          <div id="progress-fill"></div>
+          <div id="progress-handle"></div>
+        </div>
+        <span id="time-total">0:00</span>
+      </div>
+      <div class="row">
+        <button id="btn-prev">◀ Prev</button>
+        <button id="btn-playpause" title="Play/pause (Space)">▶</button>
+        <button id="btn-next">Next ▶</button>
+        <span id="volume-icon" title="Volume">🔊</span>
+        <input type="range" id="volume" min="0" max="100" step="1" value="100"
+               title="Player volume" />
+        <span id="volume-value">100%</span>
+        <span id="play-stats"></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../dist/renderer/renderer.js"></script>
+</body>
+</html>

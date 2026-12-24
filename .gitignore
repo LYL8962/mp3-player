@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-test/
+releases/
+smoke-out.txt
+smoke-err.txt

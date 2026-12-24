@@ -1,0 +1,22 @@
+{
+  "name": "mp4-player",
+  "version": "0.1.0",
+  "description": "MP4 player with threshold-random playlist selection",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc && esbuild src/renderer/renderer.ts --bundle --outfile=dist/renderer/renderer.js --platform=browser --target=chrome120 && node copy-renderer.js",
+    "start": "npm run build && electron .",
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/test/selector.test.js",
+    "prepack": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$p = Get-Process | Where-Object { $_.Path -like '*mp4-player\\releases*' }; if ($p) { $p | Stop-Process -Force; Start-Sleep 2; Write-Host 'Stopped running player instances:' ($p.Id -join ', ') }\"",
+    "pack": "npm run build && node pack.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/node": "^24.0.0",
+    "electron": "^33.0.0",
+    "electron-packager": "^17.1.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.6.0"
+  }
+}
